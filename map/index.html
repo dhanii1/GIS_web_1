@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta
+            name="viewport"
+            content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width"
+        />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <link rel="stylesheet" href="css/leaflet.css" />
+        <link rel="stylesheet" href="css/qgis2web.css" />
+        <style>
+            html,
+            body,
+            #map {
+                width: 100%;
+                height: 100%;
+                padding: 0;
+                margin: 0;
+            }
+        </style>
+        <title></title>
+    </head>
+    <body>
+        <div id="map"></div>
+        <script src="js/qgis2web_expressions.js"></script>
+        <script src="js/leaflet.js"></script>
+        <script src="js/leaflet.rotatedMarker.js"></script>
+        <script src="js/leaflet.pattern.js"></script>
+        <script src="js/leaflet-hash.js"></script>
+        <script src="js/Autolinker.min.js"></script>
+        <script src="js/rbush.min.js"></script>
+        <script src="js/labelgun.min.js"></script>
+        <script src="js/labels.js"></script>
+        <script src="data/LapakGIS_Batas_Kecamatan_2024_1.js"></script>
+        <script>
+            var map = L.map('map', {
+                zoomControl: true,
+                maxZoom: 28,
+                minZoom: 1,
+            }).fitBounds([
+                [-7.16372785126, 110.296663295],
+                [-6.6926975546, 110.940119228],
+            ]);
+            var hash = new L.Hash(map);
+            map.attributionControl.addAttribution(
+                '<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a>'
+            );
+            var bounds_group = new L.featureGroup([]);
+            var basemap0 = L.tileLayer(
+                'http://{s}.tile.openweathermap.org/map/temp/{z}/{x}/{y}.png',
+                {
+                    attribution:
+                        'Map data &copy; <a href="http://openweathermap.org">OpenWeatherMap</a>',
+                    maxZoom: 28,
+                }
+            );
+            basemap0.addTo(map);
+            function setBounds() {}
+            var overlay_OSMStandard_0 = L.tileLayer(
+                'http://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                {
+                    opacity: 1.0,
+                }
+            );
+            overlay_OSMStandard_0.addTo(map);
+            map.addLayer(overlay_OSMStandard_0);
+            function pop_LapakGIS_Batas_Kecamatan_2024_1(feature, layer) {
+                var popupContent =
+                    '<table style="width: 100%; font-family: Arial, sans-serif;">\
+                    <tr>\
+                        <td style="padding: 3px; width: 35%;"><strong>Kode Provinsi</strong></td>\
+                        <td style="padding: 3px;">' +
+                    (feature.properties['KDPPUM'] !== null
+                        ? Autolinker.link(String(feature.properties['KDPPUM']))
+                        : '') +
+                    '</td>\
+                    </tr>\
+                    <tr>\
+                        <td style="padding: 3px; width: 35%;"><strong>Kode Kabupaten</strong></td>\
+                        <td style="padding: 3px;">' +
+                    (feature.properties['KDPKAB'] !== null
+                        ? Autolinker.link(String(feature.properties['KDPKAB']))
+                        : '') +
+                    '</td>\
+                    </tr>\
+                    <tr>\
+                        <td style="padding: 3px; width: 35%;"><strong>Kode Kecamatan</strong></td>\
+                        <td style="padding: 3px;">' +
+                    (feature.properties['KDCPUM'] !== null
+                        ? Autolinker.link(String(feature.properties['KDCPUM']))
+                        : '') +
+                    '</td>\
+                    </tr>\
+                    <tr>\
+                        <td style="padding: 3px; width: 35%;"><strong>Kecamatan</strong></td>\
+                        <td style="padding: 3px;"><strong>' +
+                    (feature.properties['WADMKC'] !== null
+                        ? Autolinker.link(String(feature.properties['WADMKC']))
+                        : '') +
+                    '</strong></td>\
+                    </tr>\
+                    <tr>\
+                        <td style="padding: 3px; width: 35%;"><strong>Kabupaten</strong></td>\
+                        <td style="padding: 3px;">' +
+                    (feature.properties['WADMKK'] !== null
+                        ? Autolinker.link(String(feature.properties['WADMKK']))
+                        : '') +
+                    '</td>\
+                    </tr>\
+                    <tr>\
+                        <td style="padding: 3px; width: 35%;"><strong>Provinsi</strong></td>\
+                        <td style="padding: 3px;">' +
+                    (feature.properties['WADMPR'] !== null
+                        ? Autolinker.link(String(feature.properties['WADMPR']))
+                        : '') +
+                    '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2" style="padding: 12px 8px 8px 8px; background-color: #f8f9fa;"><strong>Data Fasilitas Sekolah 2024</strong></td>\
+                    </tr>\
+                    <tr>\
+                        <td style="padding: 3px; width: 70%;"><strong>Fasilitas Sekolah - SD</strong></td>\
+                        <td style="padding: 3px; text-align: center; font-weight: bold;">' +
+                    (feature.properties[
+                        'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - SD'
+                    ] !== null
+                        ? Autolinker.link(
+                              String(
+                                  feature.properties[
+                                      'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - SD'
+                                  ]
+                              )
+                          )
+                        : '') +
+                    '</td>\
+                    </tr>\
+                    <tr>\
+                        <td style="padding: 3px; width: 70%;"><strong>Fasilitas Sekolah - SMP</strong></td>\
+                        <td style="padding: 3px; text-align: center; font-weight: bold;">' +
+                    (feature.properties[
+                        'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - SMP'
+                    ] !== null
+                        ? Autolinker.link(
+                              String(
+                                  feature.properties[
+                                      'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - SMP'
+                                  ]
+                              )
+                          )
+                        : '') +
+                    '</td>\
+                    </tr>\
+                    <tr>\
+                        <td style="padding: 3px; width: 70%;"><strong>Fasilitas Sekolah - SMA</strong></td>\
+                        <td style="padding: 3px; text-align: center; font-weight: bold;">' +
+                    (feature.properties[
+                        'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - SMA'
+                    ] !== null
+                        ? Autolinker.link(
+                              String(
+                                  feature.properties[
+                                      'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - SMA'
+                                  ]
+                              )
+                          )
+                        : '') +
+                    '</td>\
+                    </tr>\
+                    <tr>\
+                        <td style="padding: 3px; width: 70%;"><strong>Fasilitas Sekolah - SMK</strong></td>\
+                        <td style="padding: 3px; text-align: center; font-weight: bold;">' +
+                    (feature.properties[
+                        'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - SMK'
+                    ] !== null
+                        ? Autolinker.link(
+                              String(
+                                  feature.properties[
+                                      'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - SMK'
+                                  ]
+                              )
+                          )
+                        : '') +
+                    '</td>\
+                    </tr>\
+                    <tr>\
+                        <td style="padding: 3px; width: 70%;"><strong>Perguruan Tinggi</strong></td>\
+                        <td style="padding: 3px; text-align: center; font-weight: bold;">' +
+                    (feature.properties[
+                        'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - Perguruan Tinggi'
+                    ] !== null
+                        ? Autolinker.link(
+                              String(
+                                  feature.properties[
+                                      'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - Perguruan Tinggi'
+                                  ]
+                              )
+                          )
+                        : '') +
+                    '</td>\
+                    </tr>\
+                </table>';
+                layer.bindPopup(popupContent, { maxHeight: 400 });
+            }
+
+            var currentFilter = 'SD';
+
+            function getPropertyName(filterType) {
+                const propertyMap = {
+                    SD: 'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - SD',
+                    SMP: 'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - SMP',
+                    SMA: 'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - SMA',
+                    SMK: 'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - SMK',
+                    'Perguruan Tinggi':
+                        'Jumlah Desa_Kelurahan yang Memiliki Fasilitas Sekolah Menurut Kecamatan dan Tingkat Pendidikan di Kabupaten Demak, 2024_Desa/Kelurahan Yang Memiliki Fasilitas Sekolah - Perguruan Tinggi',
+                };
+                return propertyMap[filterType] || propertyMap['SD'];
+            }
+
+            function getFilterRanges(filterType) {
+                const ranges = {
+                    SD: [
+                        { min: 12.0, max: 13.8, color: 'rgba(247,251,255,1.0)' },
+                        { min: 13.8, max: 15.6, color: 'rgba(200,221,240,1.0)' },
+                        { min: 15.6, max: 17.4, color: 'rgba(115,179,216,1.0)' },
+                        { min: 17.4, max: 19.2, color: 'rgba(40,121,185,1.0)' },
+                        { min: 19.2, max: 21.0, color: 'rgba(8,48,107,1.0)' },
+                    ],
+                    SMP: [
+                        { min: 0, max: 2, color: 'rgba(247,251,255,1.0)' },
+                        { min: 2, max: 4, color: 'rgba(200,221,240,1.0)' },
+                        { min: 4, max: 6, color: 'rgba(115,179,216,1.0)' },
+                        { min: 6, max: 8, color: 'rgba(40,121,185,1.0)' },
+                        { min: 8, max: 10, color: 'rgba(8,48,107,1.0)' },
+                    ],
+                    SMA: [
+                        { min: 0, max: 1, color: 'rgba(247,251,255,1.0)' },
+                        { min: 1, max: 2, color: 'rgba(200,221,240,1.0)' },
+                        { min: 2, max: 3, color: 'rgba(115,179,216,1.0)' },
+                        { min: 3, max: 4, color: 'rgba(40,121,185,1.0)' },
+                        { min: 4, max: 5, color: 'rgba(8,48,107,1.0)' },
+                    ],
+                    SMK: [
+                        { min: 0, max: 1, color: 'rgba(247,251,255,1.0)' },
+                        { min: 1, max: 2, color: 'rgba(200,221,240,1.0)' },
+                        { min: 2, max: 3, color: 'rgba(115,179,216,1.0)' },
+                        { min: 3, max: 4, color: 'rgba(40,121,185,1.0)' },
+                        { min: 4, max: 5, color: 'rgba(8,48,107,1.0)' },
+                    ],
+                    'Perguruan Tinggi': [
+                        { min: 0, max: 1, color: 'rgba(247,251,255,1.0)' },
+                        { min: 1, max: 2, color: 'rgba(200,221,240,1.0)' },
+                        { min: 2, max: 3, color: 'rgba(115,179,216,1.0)' },
+                        { min: 3, max: 4, color: 'rgba(40,121,185,1.0)' },
+                        { min: 4, max: 5, color: 'rgba(8,48,107,1.0)' },
+                    ],
+                };
+                return ranges[filterType] || ranges['SD'];
+            }
+
+            function style_LapakGIS_Batas_Kecamatan_2024_1_0(feature) {
+                const propertyName = getPropertyName(currentFilter);
+                const value = feature.properties[propertyName];
+                const ranges = getFilterRanges(currentFilter);
+
+                for (let range of ranges) {
+                    if (value >= range.min && value <= range.max) {
+                        return {
+                            pane: 'pane_LapakGIS_Batas_Kecamatan_2024_1',
+                            opacity: 1,
+                            color: 'rgba(0,0,0,1.0)',
+                            dashArray: '',
+                            lineCap: 'butt',
+                            lineJoin: 'miter',
+                            weight: 1.0,
+                            fill: true,
+                            fillOpacity: 1,
+                            fillColor: range.color,
+                        };
+                    }
+                }
+
+                // Default style for values outside ranges
+                return {
+                    pane: 'pane_LapakGIS_Batas_Kecamatan_2024_1',
+                    opacity: 1,
+                    color: 'rgba(0,0,0,1.0)',
+                    dashArray: '',
+                    lineCap: 'butt',
+                    lineJoin: 'miter',
+                    weight: 1.0,
+                    fill: true,
+                    fillOpacity: 1,
+                    fillColor: 'rgba(247,251,255,1.0)',
+                };
+            }
+            map.createPane('pane_LapakGIS_Batas_Kecamatan_2024_1');
+            map.getPane('pane_LapakGIS_Batas_Kecamatan_2024_1').style.zIndex = 401;
+            map.getPane('pane_LapakGIS_Batas_Kecamatan_2024_1').style['mix-blend-mode'] = 'normal';
+            var layer_LapakGIS_Batas_Kecamatan_2024_1 = new L.geoJson(
+                json_LapakGIS_Batas_Kecamatan_2024_1,
+                {
+                    attribution: '<a href=""></a>',
+                    pane: 'pane_LapakGIS_Batas_Kecamatan_2024_1',
+                    onEachFeature: pop_LapakGIS_Batas_Kecamatan_2024_1,
+                    style: style_LapakGIS_Batas_Kecamatan_2024_1_0,
+                }
+            );
+            bounds_group.addLayer(layer_LapakGIS_Batas_Kecamatan_2024_1);
+            map.addLayer(layer_LapakGIS_Batas_Kecamatan_2024_1);
+            var baseMaps = {};
+            L.control
+                .layers(baseMaps, {
+                    'LapakGIS_Batas_Kecamatan_2024<br /><table><tr><td style="text-align: center;"><img src="legend/LapakGIS_Batas_Kecamatan_2024_1_1200001380000.png" /></td><td> 12.0000 - 13.8000 </td></tr><tr><td style="text-align: center;"><img src="legend/LapakGIS_Batas_Kecamatan_2024_1_1380001560001.png" /></td><td> 13.8000 - 15.6000 </td></tr><tr><td style="text-align: center;"><img src="legend/LapakGIS_Batas_Kecamatan_2024_1_1560001740002.png" /></td><td> 15.6000 - 17.4000 </td></tr><tr><td style="text-align: center;"><img src="legend/LapakGIS_Batas_Kecamatan_2024_1_1740001920003.png" /></td><td> 17.4000 - 19.2000 </td></tr><tr><td style="text-align: center;"><img src="legend/LapakGIS_Batas_Kecamatan_2024_1_1920002100004.png" /></td><td> 19.2000 - 21.0000 </td></tr></table>':
+                        layer_LapakGIS_Batas_Kecamatan_2024_1,
+                    'OSM Standard': overlay_OSMStandard_0,
+                })
+                .addTo(map);
+            setBounds();
+            var i = 0;
+            layer_LapakGIS_Batas_Kecamatan_2024_1.eachLayer(function (layer) {
+                var context = {
+                    feature: layer.feature,
+                    variables: {},
+                };
+                layer.bindTooltip(
+                    layer.feature.properties['WADMKC'] !== null
+                        ? String(
+                              '<div style="color: #000000; font-size: 8pt; font-family: \'MS Shell Dlg 2\', sans-serif;">' +
+                                  layer.feature.properties['WADMKC']
+                          ) + '</div>'
+                        : '',
+                    {
+                        permanent: true,
+                        offset: [-0, -16],
+                        className: 'css_LapakGIS_Batas_Kecamatan_2024_1',
+                    }
+                );
+                labels.push(layer);
+                totalMarkers += 1;
+                layer.added = true;
+                addLabel(layer, i);
+                i++;
+            });
+            resetLabels([layer_LapakGIS_Batas_Kecamatan_2024_1]);
+            map.on('zoomend', function () {
+                resetLabels([layer_LapakGIS_Batas_Kecamatan_2024_1]);
+            });
+            map.on('layeradd', function () {
+                resetLabels([layer_LapakGIS_Batas_Kecamatan_2024_1]);
+            });
+            map.on('layerremove', function () {
+                resetLabels([layer_LapakGIS_Batas_Kecamatan_2024_1]);
+            });
+
+            function updateLegend() {
+                const ranges = getFilterRanges(currentFilter);
+                let legendHtml = 'LapakGIS_Batas_Kecamatan_2024<br /><table>';
+                ranges.forEach((range, index) => {
+                    legendHtml += `<tr><td style="text-align: center;"><img src="legend/LapakGIS_Batas_Kecamatan_2024_1_${index}.png" /></td><td> ${range.min} - ${range.max} </td></tr>`;
+                });
+                legendHtml += '</table>';
+
+                // Update the layer control
+                map.eachLayer(function (layer) {
+                    if (layer.options && layer.options.attribution === '<a href=""></a>') {
+                        // This is our main layer, update its name in the control
+                        const control = map._controlCorners['topright'].children[0];
+                        if (control && control._layers) {
+                            Object.keys(control._layers).forEach((key) => {
+                                if (control._layers[key].layer === layer) {
+                                    control._layers[key].name = legendHtml;
+                                    control._update();
+                                }
+                            });
+                        }
+                    }
+                });
+            }
+
+            // Listen for filter change messages from parent window
+            window.addEventListener('message', function (event) {
+                if (event.data.type === 'changeFilter') {
+                    currentFilter = event.data.filter;
+                    // Reapply styles to the layer
+                    layer_LapakGIS_Batas_Kecamatan_2024_1.setStyle(
+                        style_LapakGIS_Batas_Kecamatan_2024_1_0
+                    );
+                    // Update legend
+                    updateLegend();
+                }
+            });
+        </script>
+    </body>
+</html>

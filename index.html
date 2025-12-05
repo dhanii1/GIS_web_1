@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>GIS Kabupaten Demak - Website Sistem Informasi Geografis</title>
+        <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="style.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        />
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+        <div class="app-container">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="sidebar">
+                <div class="sidebar-header flex justify-content-center align-items-center">
+                    <h3 class="text-center"><i class="fas fa-map-marked-alt me-2"></i>SIG Demak</h3>
+                </div>
+                <ul class="sidebar-nav">
+                    <li class="sidebar-item">
+                        <a href="#" class="sidebar-link active" data-section="home">
+                            <i class="fas fa-home me-2"></i>Beranda
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a href="#" class="sidebar-link" data-section="peta">
+                            <i class="fas fa-map me-2"></i>Peta Interaktif
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a href="#" class="sidebar-link" data-section="data">
+                            <i class="fas fa-chart-bar me-2"></i>Data
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a href="#" class="sidebar-link" data-section="abstrak">
+                            <i class="fas fa-file-alt me-2"></i>Abstrak
+                        </a>
+                    </li>
+                    <li class="sidebar-item">
+                        <a href="#" class="sidebar-link" data-section="tentang">
+                            <i class="fas fa-info-circle me-2"></i>Tentang
+                        </a>
+                    </li>
+                    <!-- <li class="sidebar-item">
+                        <a href="#" class="sidebar-link" data-section="kontak">
+                            <i class="fas fa-envelope me-2"></i>Kontak
+                        </a>
+                    </li> -->
+                </ul>
+            </nav>
+
+            <!-- Main Content -->
+            <main id="main-content" class="main-content">
+                <!-- Loading indicator -->
+                <div id="loading-indicator" class="loading-indicator">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+
+                <!-- Content will be loaded here -->
+                <div id="content-container"></div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <!-- <footer class="bg-dark text-white py-4 mt-auto">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>
+                            &copy; 2024 GIS Kabupaten Demak. Dibuat dengan menggunakan Leaflet dan
+                            Bootstrap.
+                        </p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </footer> -->
+
+        <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/script.js"></script>
+        <script>
+            // Initialize the application
+            document.addEventListener('DOMContentLoaded', function () {
+                // Load initial section (home)
+                loadSection('home');
+
+                // Add click event listeners to sidebar links
+                document.querySelectorAll('.sidebar-link').forEach((link) => {
+                    link.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const section = this.getAttribute('data-section');
+                        loadSection(section);
+                    });
+                });
+
+                // Handle browser back/forward buttons
+                window.addEventListener('popstate', function (e) {
+                    if (e.state && e.state.section) {
+                        loadSection(e.state.section, false);
+                    }
+                });
+
+                // Enhanced button hover effects
+                document.addEventListener(
+                    'mouseenter',
+                    function (e) {
+                        if (e.target && e.target.classList && e.target.classList.contains('btn')) {
+                            e.target.style.transform = 'translateY(-2px) scale(1.02)';
+                        }
+                    },
+                    true
+                );
+
+                document.addEventListener(
+                    'mouseleave',
+                    function (e) {
+                        if (e.target && e.target.classList && e.target.classList.contains('btn')) {
+                            e.target.style.transform = 'translateY(0) scale(1)';
+                        }
+                    },
+                    true
+                );
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,22 @@
+html,
+body,
+#map {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+/* -- Nabar --
+.navbar {
+    z-index: 1000;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+}
+.navbar a {
+    font-style: none;
+    text-decoration: none;
+    color: #222222;
+} */
